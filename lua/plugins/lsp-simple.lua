@@ -15,8 +15,8 @@ return {
     config = function()
       -- Global diagnostic keymaps
       vim.keymap.set('n', '<leader>vd', '<cmd>lua vim.diagnostic.open_float()<cr>')
-      vim.keymap.set('n', '[d', '<cmd>lua vim.diagnostic.goto_prev()<cr>')
-      vim.keymap.set('n', ']d', '<cmd>lua vim.diagnostic.goto_next()<cr>')
+      vim.keymap.set('n', '[d', function() vim.diagnostic.jump({ count = -1, float = true }) end)
+      vim.keymap.set('n', ']d', function() vim.diagnostic.jump({ count = 1, float = true }) end)
 
       -- LSP keymaps (set when LSP attaches to buffer)
       vim.api.nvim_create_autocmd('LspAttach', {
@@ -91,7 +91,6 @@ return {
             -- Disable features that might cause blocking
             completeUnimported = false,
             usePlaceholders = false,
-            expandWorkspaceToModule = true,
           },
         },
         -- Prevent blocking by ensuring single_file_support
